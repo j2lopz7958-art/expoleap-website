@@ -506,7 +506,7 @@
   /* Offerings grid */
   .offerings-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
     gap: 18px;
     margin-top: 24px;
     align-items: stretch;
@@ -815,6 +815,45 @@
   .lang-btn:hover:not(.active) {
     color: var(--navy);
     background: rgba(59,91,219,0.07);
+  }
+
+  /* ── PHONES ── */
+  @media (max-width: 800px) {
+    .flagship-card { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    .flagship-left { border-right: none; }
+  }
+  @media (max-width: 600px) {
+    /* Nav: logo + name + language switch. The hero carries the booking button. */
+    nav { padding: 8px 10px 8px 12px; gap: 8px; }
+    nav .nav-links { display: none; }
+    .nav-logo { flex: 1 1 auto; min-width: 0; gap: 8px; }
+    .nav-logo img { width: 34px; height: 34px; flex-shrink: 0; }
+    .nav-logo-text { font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; }
+    .lang-toggle { margin-left: 0; }
+
+    #products, #workshops, #results, #about, #cta { padding-top: 64px; padding-bottom: 64px; }
+    #products { padding-top: 48px; }
+
+    .flagship-card { border-radius: 24px; }
+    .flagship-left { padding: 32px 22px; }
+    .flagship-title { font-size: 30px; }
+    .flagship-desc { max-width: none; }
+    .pipeline-steps { flex-direction: column; align-items: stretch; gap: 6px; }
+    .pipeline-arrow { align-self: center; transform: rotate(90deg); }
+
+    .results-card { padding: 44px 20px; border-radius: 26px; }
+    .results-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 14px; margin: 36px 0 34px; }
+    .result-num { font-size: 2rem; }
+    .result-label { font-size: 0.82rem; }
+
+    .cta-card { padding: 40px 22px; }
+    .footer-inner { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .footer-legal { flex-wrap: wrap; gap: 14px; }
+  }
+  @media (max-width: 360px) {
+    .result-num { font-size: 1.7rem; }
+    .results-card { padding-left: 16px; padding-right: 16px; }
   }
 
   /* FAQ Accordion */
