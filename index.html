@@ -657,7 +657,7 @@
     display: grid;
     grid-template-columns: 1fr 1.25fr;
     gap: 60px;
-    align-items: center;
+    align-items: start;
   }
 
   .portrait-frame {
@@ -1578,21 +1578,21 @@
     var resCard = document.querySelector('.results-card');
     if (resCard) {
       var ey3 = resCard.querySelector('.section-eyebrow');
-      if (ey3) ey3.textContent = lang === 'es' ? 'Resultados en el Aula' : 'Classroom Outcomes';
+      if (ey3) ey3.textContent = lang === 'es' ? 'Probado en el Aula' : 'Proven in the Classroom';
       var tt3 = resCard.querySelector('.section-title');
-      if (tt3) tt3.textContent = lang === 'es' ? 'As\u00ed se ven 10 a\u00f1os de ense\u00f1anza de investigaci\u00f3n rigurosa.' : 'What 10 years of rigorous research teaching looks like.';
+      if (tt3) tt3.innerHTML = lang === 'es' ? 'Resultados de la metodolog\u00eda<br>detr\u00e1s de ExpoARCH\u2122' : 'Results from the methodology<br>behind ExpoARCH\u2122';
       var dd3 = resCard.querySelector('p:not(.results-footnote)');
       if (dd3) dd3.textContent = lang === 'es'
         ? 'Estos n\u00fameros provienen del sal\u00f3n de clases real de Johnny en Commonwealth-Parkville School \u2014 la misma metodolog\u00eda que ahora impulsa ExpoARCH\u2122.'
         : 'These numbers come from Johnny\'s actual classroom at Commonwealth-Parkville School \u2014 the same methodology now powering ExpoARCH\u2122.';
       var labels = resCard.querySelectorAll('.result-label');
-      var labEN = ['Student Publications','Acceptance Rate','Combined downloads and views across JSR and ResearchGate','Countries Reached'];
-      var labES = ['Publicaciones Estudiantiles','Tasa de Aceptaci\u00f3n','Descargas y vistas combinadas en JSR y ResearchGate','Pa\u00edses Alcanzados'];
+      var labEN = ['Peer-reviewed student publications','Acceptance rate','Combined downloads and views across JSR and ResearchGate','Countries reached'];
+      var labES = ['Publicaciones estudiantiles arbitradas','Tasa de aceptaci\u00f3n','Descargas y vistas combinadas en JSR y ResearchGate','Pa\u00edses alcanzados'];
       labels.forEach(function(lbl, i) { if (labEN[i]) lbl.textContent = lang === 'es' ? labES[i] : labEN[i]; });
       var fn = resCard.querySelector('.results-footnote');
       if (fn) fn.textContent = lang === 'es'
-        ? 'Todos los datos reflejan publicaciones estudiantiles del Programa de Investigaci\u00f3n de Commonwealth-Parkville School. ExpoARCH\u2122 es una plataforma nueva \u2014 estos resultados reflejan la metodolog\u00eda del aula en la que se basa.'
-        : 'All data reflects student publications from Commonwealth-Parkville School\'s Research Program. ExpoARCH\u2122 is a new platform \u2014 these results represent the classroom methodology it is built on.';
+        ? 'Estas cifras reflejan los resultados acad\u00e9micos personales de la metodolog\u00eda de aula de Johnny L\u00f3pez Figueroa a lo largo de m\u00e1s de una d\u00e9cada de pr\u00e1ctica. Representan lo que se ha logrado \u2014 no una garant\u00eda de resultados. Los resultados individuales variar\u00e1n seg\u00fan el contexto institucional, el esfuerzo estudiantil y la implementaci\u00f3n. Estos n\u00fameros existen para mostrar lo que es posible.'
+        : 'These figures reflect the personal academic outcomes of Johnny L\u00f3pez Figueroa\'s classroom methodology over more than a decade of practice. They represent what has been achieved \u2014 not a guarantee of results. Individual outcomes will vary based on institutional context, student effort, and implementation. These numbers exist to show what is possible.';
     }
 
     // About section
@@ -1602,17 +1602,17 @@
       if (ey4) ey4.textContent = lang === 'es' ? 'Sobre el Fundador' : 'About the Founder';
       var quote = aboutInner.querySelector('.about-quote');
       if (quote) quote.innerHTML = lang === 'es'
-        ? '&ldquo;Las habilidades de investigaci\u00f3n son <em>habilidades para la vida.</em> Pas\u00e9 una d\u00e9cada demostr\u00e1ndolo.&rdquo;'
-        : '&ldquo;Research skills are <em>life skills.</em> I spent a decade proving it.&rdquo;';
+        ? '"IA creada para <em>guiar, no para escribir por el estudiante.</em><br>As\u00ed es como la IA debi\u00f3 usarse en la educaci\u00f3n desde el principio."'
+        : '"AI built to <em>guide, not ghostwrite.</em><br>This is how AI should have been used in education all along."';
       var bios = aboutInner.querySelectorAll('.about-bio');
       if (bios[0]) bios[0].textContent = lang === 'es'
         ? 'Johnny L\u00f3pez Figueroa es Maestro de Literatura y Asesor de Investigaci\u00f3n en Commonwealth-Parkville School en San Juan, Puerto Rico, y el Fundador y CEO de ExpoLeap Workshops\u2122 LLC. Con m\u00e1s de una d\u00e9cada en el sal\u00f3n \u2014 desde Filadelfia hasta The Palmas Academy y CPS \u2014 Johnny ha construido uno de los programas de investigaci\u00f3n estudiantil m\u00e1s rigurosos de Puerto Rico.'
         : 'Johnny L\u00f3pez Figueroa is a Literature Teacher and Research Advisor at Commonwealth-Parkville School in San Juan, Puerto Rico, and the Founder & CEO of ExpoLeap Workshops\u2122 LLC. With over a decade in the classroom \u2014 from Philadelphia to The Palmas Academy to CPS \u2014 Johnny has built one of Puerto Rico\'s most rigorous student research programs from the ground up.';
       if (bios[1]) bios[1].textContent = lang === 'es'
-        ? 'Su Modelo de Apoyo Continuo y el sistema de Justificaci\u00f3n del Uso de IA \u2014 el marco Aceptar, Modificar o Rechazar que requiere que los estudiantes provean justificaci\u00f3n escrita para cada sugerencia de IA \u2014 fueron desarrollados por Johnny y ahora impulsan ExpoARCH\u2122. Construy\u00f3 ExpoARCH\u2122 en 48 d\u00edas y lo registr\u00f3 con la USPTO, la Oficina de Derechos de Autor de EE.UU. y el Departamento de Estado de Puerto Rico.'
-        : 'His Continuous Support Model and AI Use Rationale system \u2014 the Accept, Modify, or Reject framework that requires students to provide written justification for every AI suggestion \u2014 were developed by Johnny and now power ExpoARCH\u2122. He built ExpoARCH\u2122 in 48 days and registered it with the USPTO, U.S. Copyright Office, and Puerto Rico\'s Department of State.';
+        ? 'Su Modelo de Apoyo Continuo y el sistema de Justificaci\u00f3n del Uso de IA \u2014 el marco Aceptar, Modificar o Rechazar que requiere que los estudiantes provean justificaci\u00f3n escrita para cada sugerencia de IA \u2014 fueron desarrollados por Johnny y ahora impulsan ExpoARCH\u2122. La Justificaci\u00f3n del Uso de IA coloca a los estudiantes en un estado metacognitivo durante todo el proceso de investigaci\u00f3n, integrando deliberadamente la escala de cinco niveles de integraci\u00f3n de IA del Departamento de Educaci\u00f3n de Puerto Rico como columna vertebral del andamiaje. Construy\u00f3 ExpoARCH\u2122 en 48 d\u00edas y lo registr\u00f3 con la USPTO, la Oficina de Derechos de Autor de EE.UU. y el Departamento de Estado de Puerto Rico. Es investigador acad\u00e9mico publicado, ex Secretario Ejecutivo de PRTESOL y Maestro del A\u00f1o TPA (2018).'
+        : 'His Continuous Support Model and AI Use Rationale system \u2014 the Accept, Modify, or Reject framework that requires students to provide written justification for every AI suggestion \u2014 were developed by Johnny and now power ExpoARCH\u2122. The AI Use Rationale places students in a metacognitive state throughout the research process, deliberately integrating Puerto Rico\'s Department of Education five-level AI integration scale as the scaffolding backbone. He built ExpoARCH\u2122 in 48 days and registered it with the USPTO, U.S. Copyright Office, and Puerto Rico\'s Department of State. He is a published academic researcher, former PRTESOL Executive Secretary, and TPA Teacher of the Year (2018).';
       if (bios[2]) bios[2].textContent = lang === 'es'
-        ? 'Actualmente es candidato a Ed.D. en Educaci\u00f3n con especialidad en Tecnolog\u00eda en la Universidad Ana G. M\u00e9ndez (Gurabo), con concentraci\u00f3n en Curr\u00edculo y Ambientes de Aprendizaje, donde su investigaci\u00f3n doctoral examina la adopci\u00f3n de IA generativa entre estudiantes graduados y sus efectos en la escritura acad\u00e9mica.'
+        ? 'Actualmente es candidato a Ed.D. en Educaci\u00f3n con concentraci\u00f3n en Curr\u00edculo y especialidad en Ambientes de Aprendizaje y Tecnolog\u00eda E-Learning en la Universidad Ana G. M\u00e9ndez (Gurabo), donde su investigaci\u00f3n doctoral se enfoca en la IA y su integraci\u00f3n \u00e9tica en la educaci\u00f3n.'
         : 'He is currently an Ed.D. Candidate in Education with a concentration in Curriculum and a specialty in Learning Environments and Technology E-Learning at Universidad Ana G. M\u00e9ndez (Gurabo), where his doctoral research focuses on AI and its ethical integration in education.';
       // Credential cards
       var creds = aboutInner.querySelectorAll('.credential-text');
@@ -1648,11 +1648,11 @@
       var ey5 = ctaCard.querySelector('.section-eyebrow');
       if (ey5) ey5.textContent = lang === 'es' ? 'Trabajemos Juntos' : "Let's Work Together";
       var tt5 = ctaCard.querySelector('.cta-title');
-      if (tt5) tt5.textContent = lang === 'es' ? 'Tus estudiantes merecen un programa de investigaci\u00f3n que funcione.' : 'Your students deserve a research program that works.';
+      if (tt5) tt5.innerHTML = lang === 'es' ? '\u00bfListos para dar<br>el salto juntos?' : 'Ready to leap<br>forward together?';
       var dd5 = ctaCard.querySelector('.cta-desc');
       if (dd5) dd5.textContent = lang === 'es'
-        ? 'Ya sea que quieras reservar un taller, adoptar ExpoARCH\u2122, o construir algo personalizado \u2014 la conversaci\u00f3n comienza aqu\u00ed.'
-        : 'Whether you want to book a workshop, adopt ExpoARCH\u2122, or build something custom \u2014 the conversation starts here.';
+        ? 'Ya sea que busques lanzar un programa de investigaci\u00f3n, certificar a tu facultad en alfabetizaci\u00f3n en IA o llevar ExpoARCH\u2122 a tu instituci\u00f3n \u2014 comencemos la conversaci\u00f3n.'
+        : 'Whether you\'re looking to launch a research program, certify your faculty in AI literacy, or bring ExpoARCH\u2122 to your institution \u2014 let\'s start the conversation.';
     }
 
     // Footer
