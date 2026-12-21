@@ -637,25 +637,17 @@
   .results-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 2px;
-    margin: 48px 0 20px;
-    border-radius: 18px;
-    overflow: hidden;
+    gap: 26px;
+    margin: 46px 0 42px;
+    position: relative;
+    z-index: 2;
   }
-
-  .result-item {
-    padding: 32px 20px;
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.09);
-    transition: background 0.2s;
-  }
-  .result-item:hover { background: rgba(255,255,255,0.10); }
 
   .result-num {
-    font-size: 46px; font-weight: 900; letter-spacing: -0.05em;
-    color: #fff; line-height: 1; margin-bottom: 8px;
+    font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 800; letter-spacing: -0.02em;
+    color: #fff; line-height: 1;
   }
-  .result-label { font-size: 11.5px; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 0.07em; line-height: 1.45; }
+  .result-label { margin-top: 11px; font-size: 0.9rem; color: rgba(255,255,255,0.82); font-weight: 600; line-height: 1.4; }
   .results-footnote { font-size: 12px; color: rgba(255,255,255,0.35); max-width: 600px; margin: 0 auto; line-height: 1.65; position: relative; z-index: 1; }
 
   /* ── ABOUT ── */
@@ -828,11 +820,13 @@
   /* FAQ Accordion */
   #faq { background: var(--page-bg-2); }
   .faq-list { max-width: 680px; margin: 0 auto; }
-  .faq-item { border-bottom: 1px solid var(--line); }
+  .faq-item { border-bottom: 1px solid var(--line); overflow: hidden; box-sizing: border-box; }
   .faq-item summary { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 20px 0; cursor: pointer; font-size: 15px; font-weight: 600; color: var(--navy); line-height: 1.45; list-style: none; }
   .faq-item summary::-webkit-details-marker { display: none; }
-  .faq-item summary::after { content: '+'; font-size: 20px; font-weight: 300; color: var(--brand-blue); flex-shrink: 0; transition: transform 0.2s; margin-top: 1px; }
-  details[open].faq-item summary::after { transform: rotate(45deg); }
+  .faq-item summary::after { content: '+'; font-size: 20px; font-weight: 300; color: var(--brand-blue); flex-shrink: 0; transition: transform 0.32s cubic-bezier(0.22,1,0.36,1); margin-top: 1px; }
+  .faq-item.is-open summary::after { transform: rotate(45deg); }
+  .faq-a { transition: opacity 0.28s ease; }
+  .faq-item:not(.is-open) .faq-a { opacity: 0; }
   .faq-a { font-size: 14px; color: var(--text-secondary); line-height: 1.65; padding-bottom: 18px; }
 </style>
 </head>
@@ -985,7 +979,7 @@
       <div class="results-grid">
         <div class="result-item"><div class="result-num counter" data-target="67" data-decimals="0" data-suffix="">0</div><div class="result-label">Peer-reviewed student publications</div></div>
         <div class="result-item"><div class="result-num counter" data-target="98.5" data-decimals="1" data-suffix="%">0%</div><div class="result-label">Acceptance rate</div></div>
-        <div class="result-item"><div class="result-num counter" data-target="46677" data-decimals="0" data-suffix="+">0+</div><div class="result-label">Global downloads of published work</div></div>
+        <div class="result-item"><div class="result-num counter" data-target="58668" data-decimals="0" data-suffix="">0</div><div class="result-label">Combined downloads and views across JSR and ResearchGate</div></div>
         <div class="result-item"><div class="result-num counter" data-target="50" data-decimals="0" data-suffix="+">0+</div><div class="result-label">Countries reached</div></div>
       </div>
       <p class="results-footnote">These figures reflect the personal academic outcomes of Johnny López Figueroa's classroom methodology over more than a decade of practice. They represent what has been achieved — not a guarantee of results. Individual outcomes will vary based on institutional context, student effort, and implementation. These numbers exist to show what is possible.</p>
@@ -1327,13 +1321,50 @@
   renderPanel(0);
   renderFaq();
 
+  // Smooth open/close: animate the row's height instead of letting <details> snap.
+  (function () {
+    const acc = document.getElementById('faq-accordion');
+    if (!acc) return;
+    const running = new WeakMap();
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    acc.addEventListener('click', function (ev) {
+      const summary = ev.target.closest('summary');
+      if (!summary) return;
+      const item = summary.parentElement;
+      if (!item.classList.contains('faq-item')) return;
+      ev.preventDefault();
+      const opening = !item.classList.contains('is-open');
+      if (reduce.matches || !item.animate) {
+        item.open = opening;
+        item.classList.toggle('is-open', opening);
+        return;
+      }
+      const prev = running.get(item);
+      const from = item.offsetHeight;
+      if (prev) prev.cancel();
+      if (opening) item.open = true;
+      item.classList.toggle('is-open', opening);
+      const border = item.offsetHeight - item.clientHeight;
+      const to = (opening ? item.scrollHeight : summary.offsetHeight) + border;
+      const anim = item.animate(
+        { height: [from + 'px', to + 'px'] },
+        { duration: 340, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+      );
+      running.set(item, anim);
+      anim.onfinish = function () {
+        running.delete(item);
+        if (!opening) item.open = false;
+      };
+    });
+  })();
+
   // ── COUNTER ANIMATION ──
   // Each counter runs in 300ms, staggered 1000ms apart left to right.
   function animateCounter(el, delay) {
     const target    = parseFloat(el.dataset.target);
     const decimals  = parseInt(el.dataset.decimals);
     const suffix    = el.dataset.suffix;
-    const duration  = 80; // ms
+    const duration  = 1000; // ms
 
     function ease(t) {
       return t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
@@ -1365,7 +1396,7 @@
       if (e.isIntersecting && !countersTriggered) {
         countersTriggered = true;
         document.querySelectorAll('.counter').forEach((el, i) => {
-          animateCounter(el, i * 250); // 0ms, 250ms, 500ms, 750ms
+          animateCounter(el, 0);
         });
       }
     });
@@ -1516,8 +1547,8 @@
         ? 'Estos n\u00fameros provienen del sal\u00f3n de clases real de Johnny en Commonwealth-Parkville School \u2014 la misma metodolog\u00eda que ahora impulsa ExpoARCH\u2122.'
         : 'These numbers come from Johnny\'s actual classroom at Commonwealth-Parkville School \u2014 the same methodology now powering ExpoARCH\u2122.';
       var labels = resCard.querySelectorAll('.result-label');
-      var labEN = ['Student Publications','Acceptance Rate','Global Downloads','Countries Reached'];
-      var labES = ['Publicaciones Estudiantiles','Tasa de Aceptaci\u00f3n','Descargas Globales','Pa\u00edses Alcanzados'];
+      var labEN = ['Student Publications','Acceptance Rate','Combined downloads and views across JSR and ResearchGate','Countries Reached'];
+      var labES = ['Publicaciones Estudiantiles','Tasa de Aceptaci\u00f3n','Descargas y vistas combinadas en JSR y ResearchGate','Pa\u00edses Alcanzados'];
       labels.forEach(function(lbl, i) { if (labEN[i]) lbl.textContent = lang === 'es' ? labES[i] : labEN[i]; });
       var fn = resCard.querySelector('.results-footnote');
       if (fn) fn.textContent = lang === 'es'
